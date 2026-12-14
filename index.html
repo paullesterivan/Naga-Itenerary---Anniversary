@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="1st Anniversary" />
+  <meta name="theme-color" content="#b53d2e" />
+  <title>Our 1st Anniversary - Naga Trip</title>
+  <style>
+    :root {
+      --bg: #fdf8f6;
+      --card: #ffffff;
+      --ink: #231917;
+      --muted: #6b5854;
+      --accent: #b53d2e;
+      --accent-soft: #faeae7;
+      --accent-border: #ecc7c0;
+      --teal: #176b63;
+      --teal-soft: #e6f4f2;
+      --green: #166534;
+      --green-soft: #dcfce7;
+      --green-border: #86efac;
+      --line: #eadad6;
+      --shadow: 0 6px 20px rgba(45, 22, 18, 0.06);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 16px 14px 48px;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #fff5f3 0%, #fae4df 100%);
+      border: 1px solid var(--accent-border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-val {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .quick-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Route Banner */
+    .route-box {
+      background: #fffaf9;
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+
+    .route-flow {
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    /* Visual Route Map */
+    .map-canvas {
+      position: relative;
+      background: linear-gradient(180deg, #f3f7f6 0%, #eaf2f0 100%);
+      border: 1px solid #cfe0dc;
+      border-radius: 14px;
+      padding: 14px 12px;
+      overflow: hidden;
+    }
+
+    .map-legend {
+      font-size: 11.5px;
+      color: var(--teal);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .pin-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: #fff;
+      border: 1px solid #d5e4e0;
+      border-radius: 11px;
+      padding: 8px 10px;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .pin-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pin-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* Transit & Stop Cards */
+    .segment-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #2b211f;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 11px;
+      margin: 18px 0 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .stop-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      position: relative;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stop-card.transit {
+      background: #fcf9f8;
+      border-style: dashed;
+      border-color: #d8c2bd;
+    }
+
+    /* Mark as Done Toggle */
+    .done-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .done-checkbox {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .done-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #d6c5c1;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .done-btn:active {
+      transform: scale(0.97);
+    }
+
+    .done-box {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1.5px solid #b8a39e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      line-height: 1;
+      background: #fff;
+    }
+
+    .done-checkbox:checked + .done-btn {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .done-checkbox:checked + .done-btn .done-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .done-checkbox:checked + .done-btn .done-box::after {
+      content: "✓";
+    }
+
+    .done-checkbox:checked + .done-btn .done-text-todo {
+      display: none;
+    }
+
+    .done-text-done {
+      display: none;
+    }
+
+    .done-checkbox:checked + .done-btn .done-text-done {
+      display: inline;
+    }
+
+    .stop-card:has(.done-checkbox:checked) {
+      background: #f6fcf8;
+      border-color: var(--green-border);
+    }
+
+    .stop-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+
+    .stop-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .stop-badge.transit-icon {
+      background: var(--teal);
+      font-size: 15px;
+    }
+
+    .stop-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 750;
+      line-height: 1.3;
+    }
+
+    .stop-time {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .stop-address {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 6px 0 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .detail-box {
+      background: #faf6f5;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+
+    .detail-line {
+      margin: 0;
+    }
+
+    .detail-line + .detail-line {
+      margin-top: 6px;
+    }
+
+    .fare-text {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .activity-note {
+      font-size: 13.5px;
+      color: #362926;
+      background: #fff9f2;
+      border: 1px solid #f0dfc8;
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+    }
+
+    .map-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 10px;
+      border-radius: 11px;
+      text-align: center;
+    }
+
+    .map-btn.apple {
+      background: #1f1b1a;
+      color: #fff;
+    }
+
+    .map-btn.google {
+      background: #fff;
+      color: #1f1b1a;
+      border: 1.5px solid #d5c5c1;
+    }
+
+    /* Checklist (Saved via localStorage) */
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .check-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 2px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-label input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Budget Grid */
+    .budget-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 12px;
+      font-size: 13.5px;
+    }
+
+    .budget-grid div:nth-child(even) {
+      font-weight: 700;
+      text-align: right;
+      color: var(--teal);
+    }
+
+    .budget-total {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--accent-border);
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 22px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 420px) {
+      .pin-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <div class="badge-top">❤️ Itinerary Navigator</div>
+      <h1>Our 1st Anniversary - Naga Trip</h1>
+      <p class="subtitle">Saturday, December 26, 2026 &bull; 8:30 AM – 5:55 PM</p>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Total Stops</span>
+          <span class="stat-val">7 Places</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Est. Commute</span>
+          <span class="stat-val">₱230–₱350 / pax</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Works On</span>
+          <span class="stat-val">iPhone &amp; Android</span>
+        </div>
+      </div>
+
+      <div class="quick-nav">
+        <a href="#route-map" class="quick-btn primary">🗺️ Route Map</a>
+        <a href="#stop-1" class="quick-btn">📍 Stop 1</a>
+        <a href="#checklist" class="quick-btn">✅ Checklist</a>
+        <a href="#budget" class="quick-btn">💳 Fares &amp; Budget</a>
+      </div>
+    </header>
+
+    <!-- ROUTE OVERVIEW -->
+    <section class="route-box">
+      <div class="route-flow">
+        Sipocot/Lupi &rarr; Calle Paz &rarr; Dayangdang &rarr; SM City Naga &rarr; Peñafrancia Ave &rarr; San Felipe &rarr; Pacol &rarr; Del Rosario (Vista Mall Naga) &rarr; Sipocot/Lupi
+      </div>
+    </section>
+
+    <!-- VISUAL PIN MAP -->
+    <section id="route-map" class="card">
+      <h2 class="card-title">🗺️ Interactive Stop Map (Tap Pin to Jump)</h2>
+      <div class="map-canvas">
+        <div class="map-legend">
+          <span>North &rarr; East &rarr; South Loop</span>
+          <span>7 Stops</span>
+        </div>
+        <div class="pin-grid">
+          <a href="#stop-1" class="pin-link">
+            <span class="pin-num">1</span>
+            <span>The Cantina<span class="pin-sub">Calle Paz &bull; 9:30 AM</span></span>
+          </a>
+          <a href="#stop-2" class="pin-link">
+            <span class="pin-num">2</span>
+            <span>Lagom Cafe<span class="pin-sub">Dayangdang &bull; 10:15 AM</span></span>
+          </a>
+          <a href="#stop-3" class="pin-link">
+            <span class="pin-num">3</span>
+            <span>SM City Naga<span class="pin-sub">CBD II &bull; 11:15 AM</span></span>
+          </a>
+          <a href="#stop-4" class="pin-link">
+            <span class="pin-num">4</span>
+            <span>BC Concept Studio<span class="pin-sub">Peñafrancia Ave &bull; 12:30 PM</span></span>
+          </a>
+          <a href="#stop-5" class="pin-link">
+            <span class="pin-num">5</span>
+            <span>Camp Sawi<span class="pin-sub">San Felipe &bull; 1:15 PM</span></span>
+          </a>
+          <a href="#stop-6" class="pin-link">
+            <span class="pin-num">6</span>
+            <span>Farmacy + Garden Café<span class="pin-sub">Pacol &bull; 2:15 PM</span></span>
+          </a>
+          <a href="#stop-7" class="pin-link" style="grid-column: 1 / -1;">
+            <span class="pin-num">7</span>
+            <span>Vista Mall Naga (Pedway Super Drift &amp; Science XPdition)<span class="pin-sub">Del Rosario &bull; 3:15 PM – 5:00 PM</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MORNING TRANSIT -->
+    <div class="segment-label">
+      <span>🌅 MORNING DEPARTURE</span>
+      <span>8:30 AM – 9:30 AM</span>
+    </div>
+
+    <article class="stop-card transit">
+      <div class="done-wrap">
+        <input type="checkbox" id="done-t0" class="done-checkbox" />
+        <label for="done-t0" class="done-btn"><span class="done-box"></span><span class="done-text-todo">Mark as Done</span><span class="done-text-done">Completed</span></label>
+      </div>
+      <div class="stop-head">
+        <div class="stop-badge transit-icon">🚐</div>
+        <div>
+          <h3 class="stop-title">Sipocot / Lupi &rarr; Downtown Naga</h3>
+          <span class="stop-time">8:30 AM – 9:30 AM &bull; Window: 8:30–9:00 AM</span>
+        </div>
+      </div>
+      <div class="detail-box">
+        <p class="detail-line"><strong>Commute Instructions:</strong> Leave Sipocot/Lupi via Naga-bound bus, UV Express, or jeepney (~45–60 mins travel time). Drop off near Plaza Quezon / Centro Naga, then walk or take a quick padyak/trike to Calle Paz.</p>
+        <p class="detail-line fare-text">Est. Fare: ₱60–₱90 per person (Bus / UV Express / Jeepney)</p>
+      </div>
+      <div class="map-actions">
+        <a class="map-btn apple" href="https://maps.apple.com/?q=Plaza+Quezon+Naga+City+Camarines+Sur" target="_blank" rel="noopener">🍎 Apple Maps</a>
+        <a class="map-btn google" href="https://www.google.com/maps/search/?api=1&query=Plaza+Quezon+Naga+City+Camarines+Sur" target="_blank" rel="noopener">📍 Google Maps</a>
+      </div>
+    </article>
+
+    <!-- STOP 1 -->
+    <article id="stop-1" class="stop-card">
+      <div class="done-wrap">
+        <input type="checkbox" id="done-s1" class="done-checkbox" />
+        <label for="done-s1" class="done-btn"><span class="done-box"></span><span class="done-text-todo">Mark as Done</span><span class="done-text-done">Completed</span></label>
+      </div>
+      <div class="stop-head">
+        <div class="stop-badge">1</div>
+        <div>
+          <h3 class="stop-title">The Cantina</h3>
+          <span class="stop-time">9:30 AM – 10:05 AM &bull; Stay: ~35 mins</span>
+        </div>
+      </div>
+      <div class="stop-address">📍 <span>Paz Street (Calle Paz), Brgy. Sta. Cruz / Centro, Naga City</span></div>
+      <div class="activity-note">🍳 <strong>Plan:</strong> Morning breakfast and coffee date to kick off our anniversary day.</div>
+      <div class="detail-box">
+        <p class="detail-line"><strong>Commute Instructions:</strong> From Plaza Quezon / Centro Naga, walk 3–5 mins toward Paz Street (Calle Paz) or take a short tricycle ride directly to The Cantina.</p>
+        <p class="detail-line fare-text">Est. Fare: ₱0 (walk) or ₱15 per person (tricycle)</p>
+      </div>
+      <div class="map-actions">
+        <a class="map-btn apple" href="https://maps.apple.com/?q=The+Cantina+Paz+Street+Naga+City" target="_blank" rel="noopener">🍎 Apple Maps</a>
+        <a class="map-btn google" href="https://www.google.com/maps/search/?api=1&query=The+Cantina+Paz+Street+Naga+City" target="_blank" rel="noopener">📍 Google Maps</a>
+      </div>
+    </article>
+
+    <!-- STOP 2 -->
+    <article id="stop-2" class="stop-card">
+      <div class="done-wrap">
+        <input type="checkbox" id="done-s2" class="done-checkbox" />
+        <label for="done-s2" class="done-btn"><span class="done-box"></span><span class="done-text-todo">Mark as Done</span><span class="done-text-done">Completed</span></label>
+      </div>
+      <div class="stop-head">
+        <div class="stop-badge">2</div>
+        <div>
+          <h3 class="stop-title">Lagom Cafe</h3>
+          <span class="stop-time">10:15 AM – 11:05 AM &bull; Stay: ~50 mins</span>
+        </div>
+      </div>
+      <div class="stop-address">📍 <span>Dayangdang Street, Brgy. Dayangdang, Naga City</span></div>
+      <div class="activity-note">🎨 <strong>Plan:</strong> Ceramic mug painting session together + iced drinks &amp; pastries.</div>
+      <div class="detail-box">
+        <p class="detail-line"><strong>Commute Instructions:</strong> From The Cantina (Calle Paz), hail a tricycle going straight to Dayangdang Street (~8–10 mins).</p>
+        <p class="detail-line fare-text">Est. Fare: ₱15–₱20 per person (Tricycle)</p>
+      </div>
+      <div class="map-actions">
+        <a class="map-btn apple" href="https://maps.apple.com/?q=Lagom+Cafe+Dayangdang+Naga+City" target="_blank" rel="noopener">🍎 Apple Maps</a>
+        <a class="map-btn google" href="https://www.google.com/maps/search/?api=1&query=Lagom+Cafe+Dayangdang+Naga+City" target="_blank" rel="noopener">📍 Google Maps</a>
+      </div>
+    </article>
+
+    <!-- STOP 3 -->
+    <article id="stop-3" class="stop-card">
+      <div class="done-wrap">
+        <input type="checkbox" id="done-s3" class="done-checkbox" />
+        <label for="done-s3" class="done-btn"><span class="done-box"></span><span class="done-text-todo">Mark as Done</span><span class="done-text-done">Completed</span></label>
+      </div>
+      <div class="stop-head">
+        <div class="stop-badge">3</div>
+        <div>
+          <h3 class="stop-title">SM City Naga</h3>
+          <span class="stop-time">11:15 AM – 12:15 PM &bull; Stay: ~60 mins</span>
+        </div>
+      </div>
+      <div class="stop-address">📍 <span>Central Business District II, Brgy. Triangulo, Naga City</span></div>
+      <div class="activity-note">🛍️ <strong>Plan:</strong> Early lunch, arcade / quick shopping, and cool down indoors before our photoshoot.</div>
+      <div class="detail-box">
+        <p class="detail-line"><strong>Commute Instructions:</strong> From Lagom Cafe (Dayangdang), ride a tricycle or CBD II jeepney directly to SM City Naga (~10 mins).</p>
+        <p class="detail-line fare-text">Est. Fare: ₱13 (Jeepney) or ₱15–₱20 per person (Tricycle)</p>
+      </div>
+      <div class="map-actions">
+        <a class="map-btn apple" href="https://maps.apple.com/?q=SM+City+Naga+Camarines+Sur" target="_blank" rel="noopener">🍎 Apple Maps</a>
+        <a class="map-btn google" href="https://www.google.com/maps/search/?api=1&query=SM+City+Naga+Camarines+Sur" target="_blank" rel="noopener">📍 Google Maps</a>
+      </div>
+    </article>
+
+    <!-- AFTERNOON SEGMENT -->
+    <div class="segment-label">
+      <span>☀️ AFTERNOON LOOP</span>
+      <span>12:30 PM – 5:00 PM</span>
+    </div>
+
+    <!-- STOP 4 -->
+    <article id="stop-4" class="stop-card">
+      <div class="done-wrap">
+        <input type="checkbox" id="done-s4" class="done-checkbox" />
+        <label for="done-s4" class="done-btn"><span class="done-box"></span><span class="done-text-todo">Mark as Done</span><span class="done-text-done">Completed</span></label>
+      </div>
+      <div class="stop-head">
+        <div class="stop-badge">4</div>
+        <div>
+          <h3 class="stop-title">BC Concept Studio</h3>
+          <span class="stop-time">12:30 PM – 1:00 PM &bull; Stay: ~30 mins</span>
+        </div>
+      </div>
+      <div class="stop-address">📍 <span>Peñafrancia Avenue, Naga City</span></div>
+      <div class="activity-note">📸 <strong>Plan:</strong> 1st Anniversary self-photoshoot session (soft copies + prints).</div>
+      <div class="detail-box">
+        <p class="detail-line"><strong>Commute Instructions:</strong> From SM City Naga terminal area, take a tricycle or Peñafrancia-bound jeepney heading up Peñafrancia Avenue (~10–12 mins).</p>
+        <p class="detail-line fare-text">Est. Fare: ₱13 (Jeepney) or ₱20 per person (Tricycle)</p>
+      </div>
+      <div class="map-actions">
+        <a class="map-btn apple" href="https://maps.apple.com/?q=BC+Concept+Studio+Penafrancia+Avenue+Naga+City" target="_blank" rel="noopener">🍎 Apple Maps</a>
+        <a class="map-btn google" href="https://www.google.com/maps/search/?api=1&query=BC+Concept+Studio+Penafrancia+Avenue+Naga+City" target="_blank" rel="noopener">📍 Google Maps</a>
+      </div>
+    </article>
+
+    <!-- STOP 5 -->
+    <article id="stop-5" class="stop-card">
+      <div class="done-wrap">
+        <input type="checkbox" id="done-s5" class="done-checkbox" />
+        <label for="done-s5" class="done-btn"><span class="done-box"></span><span class="done-text-todo">Mark as Done</span><span class="done-text-done">Completed</span></label>
+      </div>
+      <div class="stop-head">
+        <div class="stop-badge">5</div>
+        <div>
+          <h3 class="stop-title">Camp Sawi</h3>
+          <span class="stop-time">1:15 PM – 1:55 PM &bull; Stay: ~40 mins</span>
+        </div>
+      </div>
+      <div class="stop-address">📍 <span>Brgy. San Felipe, Naga City</span></div>
+      <div class="activity-note">🌿 <strong>Plan:</strong> Scenic hilltop/nature views, couple photos, and chill hangout.</div>
+      <div class="detail-box">
+        <p class="detail-line"><strong>Commute Instructions:</strong> From BC Concept Studio (Peñafrancia Ave), ride a San Felipe / Pacol jeepney or arrange a tricycle going up to Camp Sawi in Brgy. San Felipe (~12–15 mins).</p>
+        <p class="detail-line fare-text">Est. Fare: ₱15–₱18 (Jeepney) or ₱25–₱35 per person (Tricycle)</p>
+      </div>
+      <div class="map-actions">
+        <a class="map-btn apple" href="https://maps.apple.com/?q=Camp+Sawi+San+Felipe+Naga+City" target="_blank" rel="noopener">🍎 Apple Maps</a>
+        <a class="map-btn google" href="https://www.google.com/maps/search/?api=1&query=Camp+Sawi+San+Felipe+Naga+City" target="_blank" rel="noopener">📍 Google Maps</a>
+      </div>
+    </article>
+
+    <!-- STOP 6 -->
+    <article id="stop-6" class="stop-card">
+      <div class="done-wrap">
+        <input type="checkbox" id="done-s6" class="done-checkbox" />
+        <label for="done-s6" class="done-btn"><span class="done-box"></span><span class="done-text-todo">Mark as Done</span><span class="done-text-done">Completed</span></label>
+      </div>
+      <div class="stop-head">
+        <div class="stop-badge">6</div>
+        <div>
+          <h3 class="stop-title">Farmacy + Garden Café</h3>
+          <span class="stop-time">2:15 PM – 3:00 PM &bull; Stay: ~45 mins</span>
+        </div>
+      </div>
+      <div class="stop-address">📍 <span>Brgy. Pacol, Naga City</span></div>
+      <div class="activity-note">🍰 <strong>Plan:</strong> Afternoon merienda, desserts, and garden cafe date further up Pacol.</div>
+      <div class="detail-box">
+        <p class="detail-line"><strong>Commute Instructions:</strong> From Camp Sawi (San Felipe), take a Pacol-bound jeepney or tricycle straight up to Farmacy + Garden Café in Brgy. Pacol (~12–15 mins).</p>
+        <p class="detail-line fare-text">Est. Fare: ₱15–₱20 (Jeepney) or ₱25–₱35 per person (Tricycle)</p>
+      </div>
+      <div class="map-actions">
+        <a class="map-btn apple" href="https://maps.apple.com/?q=Farmacy+Garden+Cafe+Pacol+Naga+City" target="_blank" rel="noopener">🍎 Apple Maps</a>
+        <a class="map-btn google" href="https://www.google.com/maps/search/?api=1&query=Farmacy+Garden+Cafe+Pacol+Naga+City" target="_blank" rel="noopener">📍 Google Maps</a>
+      </div>
+    </article>
+
+    <!-- STOP 7 -->
+    <article id="stop-7" class="stop-card">
+      <div class="done-wrap">
+        <input type="checkbox" id="done-s7" class="done-checkbox" />
+        <label for="done-s7" class="done-btn"><span class="done-box"></span><span class="done-text-todo">Mark as Done</span><span class="done-text-done">Completed</span></label>
+      </div>
+      <div class="stop-head">
+        <div class="stop-badge">7</div>
+        <div>
+          <h3 class="stop-title">Vista Mall Naga &bull; Pedway Super Drift &amp; Science XPdition</h3>
+          <span class="stop-time">3:15 PM – 5:00 PM &bull; Stay: ~1 hr 45 mins</span>
+        </div>
+      </div>
+      <div class="stop-address">📍 <span>Pan-Philippine Hwy (Maharlika Highway), Brgy. Del Rosario, Naga City</span></div>
+      <div class="activity-note">🏎️🔬 <strong>Plan:</strong> Ride electric drift carts at <strong>Pedway Super Drift</strong> (Vista Mall / AllHome area) and explore the interactive exhibits at <strong>Science XPdition Naga</strong> (2nd Floor) before heading home.</div>
+      <div class="detail-box">
+        <p class="detail-line"><strong>Commute Instructions:</strong> From Farmacy + Garden Café (Pacol), ride a downhill Pacol jeepney to Del Rosario / Maharlika Highway junction (~15–20 mins), then transfer to a Del Rosario / Pili-bound jeepney or tricycle straight to Vista Mall Naga (~5–8 mins).</p>
+        <p class="detail-line fare-text">Est. Fare: ₱28–₱40 per person total (₱15–₱20 Pacol jeep + ₱13–₱20 transfer)</p>
+      </div>
+      <div class="map-actions">
+        <a class="map-btn apple" href="https://maps.apple.com/?q=Vista+Mall+Naga+Del+Rosario+Naga+City" target="_blank" rel="noopener">🍎 Apple Maps</a>
+        <a class="map-btn google" href="https://www.google.com/maps/search/?api=1&query=Vista+Mall+Naga+Del+Rosario+Naga+City" target="_blank" rel="noopener">📍 Google Maps</a>
+      </div>
+    </article>
+
+    <!-- RETURN TRIP -->
+    <div class="segment-label">
+      <span>🚌 RETURN TRIP HOME</span>
+      <span>5:00 PM – 5:55 PM</span>
+    </div>
+
+    <article class="stop-card transit">
+      <div class="done-wrap">
+        <input type="checkbox" id="done-t1" class="done-checkbox" />
+        <label for="done-t1" class="done-btn"><span class="done-box"></span><span class="done-text-todo">Mark as Done</span><span class="done-text-done">Completed</span></label>
+      </div>
+      <div class="stop-head">
+        <div class="stop-badge transit-icon">🏡</div>
+        <div>
+          <h3 class="stop-title">Vista Mall Naga &rarr; Sipocot / Lupi</h3>
+          <span class="stop-time">5:00 PM – 5:55 PM</span>
+        </div>
+      </div>
+      <div class="detail-box">
+        <p class="detail-line"><strong>Commute Instructions:</strong> Board a Sipocot / Lupi-bound bus, UV Express van, or jeepney right along Maharlika Highway outside Vista Mall Naga (~45–55 mins travel time depending on late-afternoon traffic). Tip: If we want guaranteed terminal seats or an earlier ride home, we can wrap up Vista Mall by 4:30 PM.</p>
+        <p class="detail-line fare-text">Est. Fare: ₱60–₱90 per person (Bus / UV Express / Jeepney)</p>
+      </div>
+      <div class="map-actions">
+        <a class="map-btn apple" href="https://maps.apple.com/?q=Sipocot+Camarines+Sur" target="_blank" rel="noopener">🍎 Apple Maps</a>
+        <a class="map-btn google" href="https://www.google.com/maps/search/?api=1&query=Sipocot+Camarines+Sur" target="_blank" rel="noopener">📍 Google Maps</a>
+      </div>
+    </article>
+
+    <!-- CHECKLIST -->
+    <section id="checklist" class="card">
+      <h2 class="card-title">✅ Anniversary Date Checklist</h2>
+      <ul class="check-list">
+        <li class="check-item">
+          <label class="check-label"><input type="checkbox" id="chk-1" /><span>Confirm BC Concept Studio 12:30 PM booking slot</span></label>
+        </li>
+        <li class="check-item">
+          <label class="check-label"><input type="checkbox" id="chk-2" /><span>Confirm Lagom Cafe ceramic mug painting slot (10:15 AM)</span></label>
+        </li>
+        <li class="check-item">
+          <label class="check-label"><input type="checkbox" id="chk-3" /><span>Bring small bills &amp; coins (₱20s, ₱50s, ₱100s) for jeepneys &amp; trikes</span></label>
+        </li>
+        <li class="check-item">
+          <label class="check-label"><input type="checkbox" id="chk-4" /><span>Fully charged phones + power bank + charging cable</span></label>
+        </li>
+        <li class="check-item">
+          <label class="check-label"><input type="checkbox" id="chk-5" /><span>Extra tote bag for painted mugs, photo prints &amp; Vista Mall goodies</span></label>
+        </li>
+        <li class="check-item">
+          <label class="check-label"><input type="checkbox" id="chk-6" /><span>Mini umbrella / fan &amp; touch-up kit before BC Concept Studio</span></label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- BUDGET SUMMARY -->
+    <section id="budget" class="card">
+      <h2 class="card-title">💳 Estimated Per-Person Fare &amp; Activity Guide</h2>
+      <div class="budget-grid">
+        <div>Round-trip Sipocot/Lupi &harr; Naga</div>
+        <div>₱120 – ₱180</div>
+        <div>City Jeepneys &amp; Tricycles (7 stops)</div>
+        <div>₱110 – ₱170</div>
+        <div>BC Concept Studio (split/package)</div>
+        <div>₱250 – ₱450</div>
+        <div>Lagom Cafe Mug Painting + Drinks</div>
+        <div>₱350 – ₱500</div>
+        <div>Pedway Super Drift + Science XPdition</div>
+        <div>₱450 – ₱750</div>
+        <div>Meals (The Cantina, SM, Farmacy)</div>
+        <div>₱600 – ₱900</div>
+      </div>
+      <div class="budget-total">
+        <span>Est. Total per Person</span>
+        <span>₱1,880 – ₱2,950</span>
+      </div>
+    </section>
+
+    <footer>
+      Happy Anniversary!<br />
+      I love you always, in all ways! ❤️
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "naga_anniv_2026_v1";
+      var boxes = document.querySelectorAll('input[type="checkbox"]');
+      var saved = {};
+
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {}
+
+      boxes.forEach(function (box) {
+        if (!box.id) return;
+        if (saved[box.id] === true) {
+          box.checked = true;
+        }
+        box.addEventListener("change", function () {
+          saved[box.id] = box.checked;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
